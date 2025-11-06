@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Football Live Scores</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <h1>Football Scores</h1>
+        <div class="controls">
+            <div class="tabs">
+                <button id="tabLive" class="tab active" type="button">Live</button>
+                <button id="tabScheduled" class="tab" type="button">Scheduled</button>
+            </div>
+            <select id="sportSelect" title="Sport" style="min-width:140px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:var(--card);color:var(--text);">
+                <option value="football">Football</option>
+                <option value="basketball">Basketball</option>
+                <option value="baseball">Baseball</option>
+                <option value="volleyball">Volleyball</option>
+                <option value="mma">MMA</option>
+            </select>
+            <input id="datePicker" type="date" style="display:none;" />
+
+            <div class="popover-wrap">
+                <button id="btnToggleLeagues" type="button">Leagues</button>
+                <div id="leaguePanel" class="popover" aria-hidden="true">
+                    <div class="popover-body">
+                        <input id="leagueSearch" type="text" placeholder="Search leagues…" />
+                        <select id="leagueSelect" multiple size="10">
+                            <option value="">All Leagues</option>
+                        </select>
+                        <div class="league-actions">
+                            <button id="btnLeaguesAll" type="button">All</button>
+                            <button id="btnLeaguesClear" type="button">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <input id="teamSearch" type="text" placeholder="Search teams…" style="min-width:220px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);background:var(--card);color:var(--text);" />
+            <div id="teamResults" class="status" style="position:absolute; margin-top:40px; max-height:240px; overflow:auto;"></div>
+            <label class="auto-refresh">
+                <input id="onlyFavs" type="checkbox" /> Only favorites
+            </label>
+            <button id="refreshBtn" type="button">Refresh</button>
+            <label class="auto-refresh">
+                <input id="autoRefreshToggle" type="checkbox" checked /> Auto-refresh (30s)
+            </label>
+            <div class="auth">
+                <span id="authUser" class="status"></span>
+                <button id="btnSignIn" type="button">Sign in</button>
+                <button id="btnSignUp" type="button">Sign up</button>
+                <button id="btnLogout" type="button" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="status" class="status">Loading…</section>
+        <section id="metaBar" class="meta"></section>
+        <section id="matches" class="matches"></section>
+        <aside class="sidebar">
+            <div class="match-card" style="margin-top:16px;">
+                <h3 style="margin-top:0;">Favorites</h3>
+                <div id="favorites"></div>
+                <h3 style="margin-top:16px;">Favorite Matches</h3>
+                <div id="favMatches"></div>
+            </div>
+        </aside>
+        <div id="authModal" class="modal" aria-hidden="true">
+          <div class="modal-backdrop" id="authBackdrop"></div>
+          <div class="modal-content" role="dialog" aria-modal="true">
+            <button id="authClose" class="modal-close" aria-label="Close">×</button>
+            <div id="authBody"></div>
+          </div>
+        </div>
+        <div id="modal" class="modal" aria-hidden="true">
+          <div class="modal-backdrop" id="modalBackdrop"></div>
+          <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button id="modalClose" class="modal-close" aria-label="Close">×</button>
+            <div id="modalBody"></div>
+          </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <span>Powered by API-FOOTBALL</span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
+
+
